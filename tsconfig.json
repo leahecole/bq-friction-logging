@@ -16,6 +16,9 @@
     "test/**/*.ts",
   ],
   "exclude":[
-    "cleanup/datasets.ts"
+    "cleanup/datasets.ts",
+    "src/datasets.ts",
+    "src/tables.ts",
+    "src/routines.ts"
   ]
 }

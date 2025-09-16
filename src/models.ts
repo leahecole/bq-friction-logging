@@ -16,12 +16,15 @@
 // TODO - update import
 import {BigQuery} from '@google-cloud/bigquery';
 import type * as BigQueryType from '@google-cloud/bigquery';
+import {BigQueryClient} from '@google-cloud/bigquery-preview';
+import type * as BigQueryPreviewType from '@google-cloud/bigquery-preview'
 import {randomUUID} from 'crypto';
 
 const projectId = process.env.GCLOUD_PROJECT
 // Import the Google Cloud client library and create a client
 // TODO - update client initialization
 const bigquery = new BigQuery();
+const bigqueryPreview = new BigQueryClient();
 
 
 
@@ -50,14 +53,21 @@ const modelId = `${RESOURCE_PREFIX}_models_${UUID}`.replace(
 
 async function createModel() {
 
-    // TODO - update what gets passed to the request
+    const dataset = {
+      datasetReference: {
+        datasetId: datasetId,
+      },
+      location: 'US'
+    }
     // Model resources live within datasets, so we need to create a dataset first
-    const datasetOptions = {
-      location: 'US',
-    };
+    const request = {projectId: projectId, dataset: dataset}
     // TODO - update call and its parameters
-    const [dataset] = await bigquery.createDataset(datasetId, datasetOptions);
-    console.log(`Dataset ${dataset.id} created.`);
+    const [response] = await bigqueryPreview.insertDataset(request) as [
+      BigQueryPreviewType.protos.google.cloud.bigquery.v2.IDataset,
+      BigQueryPreviewType.protos.google.cloud.bigquery.v2.IInsertDatasetRequest | undefined,
+      {} | undefined,
+    ];
+    console.log(`Dataset ${response.id} created.`);
     const queryOptions = {
       query: query,
     };
